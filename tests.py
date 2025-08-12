@@ -15,7 +15,7 @@ class TestBooksCollector:
         assert len(self.collector.genre) == 5
         assert len(self.collector.genre_age_rating) == 2
 
-    def test_add_new_book_valid(self):
+    def test_add_new_book_add_one_book(self):
 
         collector = BooksCollector()
 
@@ -44,7 +44,7 @@ class TestBooksCollector:
 
         assert collector.books_genre.get('Дракула') == 'Ужасы'
 
-    def test_get_books_with_specific_genre(self):
+    def test_get_books_with_specific_genre_count_book(self):
 
         collector = BooksCollector()
 
