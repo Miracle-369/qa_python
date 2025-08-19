@@ -9,3 +9,4 @@
 7 test_add_book_in_favorites_add_favorites_list Количество добавленых книг в favorites list
 8 test_delete_book_from_favorites_delete_one_name_in_favorites_list Удаление одной книги из favorites list
 9 test_get_list_of_favorites_books_return_current_favorites_list вернулся коректный список favorites
+Зфпустить тест функцией python -m pytest -v tests.py
