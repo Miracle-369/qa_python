@@ -6,20 +6,20 @@ class TestBooksCollector:
 
 
     @pytest.mark.parametrize("book_name, expected_result",[
-        ("Valid book name", True),
-        ("f" * 40, True),
-        ("f" * 41, False),
+        ('Valid book name', True),
+        ("F"*39, True),
+        ("B"*41, False),
         ("", False)
         
     ])
-    def test_add_new_book(collector, book_name,expected_result):
-
+    def test_add_new_book_positive_and_negative_tests(collector,book_name,expected_result):
+        
         for name in book_name:
-            collector.add_new_book(name)
-
-
-        assert book_name in collector.books_gener == expected_result
-
+            result = collector.add_new_book(name)
+            
+            assert result == expected_result
+            assert (name in collector.books_gener) == expected_result
+            
 
     def test_add_new_book_add_one_books(self,collector):
 
