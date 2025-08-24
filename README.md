@@ -1,3 +1,3 @@
 Автотесты для книги 
 
-Зфпустить тест функцией python -m pytest -v tests.py
+Запустить тест функцией python -m pytest -v tests.py

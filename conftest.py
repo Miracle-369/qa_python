@@ -1,6 +1,8 @@
 import pytest
-from tests import BooksCollector
+from main import BooksCollector
 
-@pytest.fixture
+@pytest.fixture()
 def collector():
-    return BooksCollector()
+    collector = BooksCollector()
+    return collector
+    
