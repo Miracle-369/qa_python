@@ -5,12 +5,12 @@ from main import BooksCollector
 
 class TestBooksCollector:
 
-
+    #Проверка валидных и невалидных имен книг
     @pytest.mark.parametrize("book_name, expected_result",[
-        ('Валидное имя книги', True),
-        ("А"*40, True),
-        ("Б"*41, False),
-        ("", False)
+        ('Валидное имя книги', True), #валидное Имя кгиги 
+        ("А"*40, True),               #40 символов для имени
+        ("Б"*41, False),              #41 символ для имени 
+        ("", False)                   #Пустое имя
         
     ])
     def test_add_new_book_positive_and_negative_tests(self,book_name,expected_result):
@@ -53,6 +53,7 @@ class TestBooksCollector:
 
         assert self.collector.get_book_genre("Дракула") == "Ужасы"       
 
+    #Получаем количество книг по параметру жанра 
     @pytest.mark.parametrize("book_name",[
         ["Горе от ума","Дюна"]
     ])
@@ -106,6 +107,7 @@ class TestBooksCollector:
 
         assert self.collector.get_books_for_children() == ['Алиса в Стране Чудес']
     
+    #Добавления книги в список self.favorites
     @pytest.mark.parametrize("book_name",[
         ['Алиса в Стране Чудес','Дюна','Горе от ума']
     ])
@@ -123,7 +125,7 @@ class TestBooksCollector:
         
 
         assert self.collector.get_list_of_favorites_books() == ['Алиса в Стране Чудес','Дюна']
-
+    #Проверка удаления книги из листа self.favorites
     @pytest.mark.parametrize("books_name",[
         ['Алиса в Стране Чудес','Дюна','Горе от ума']
     ])
@@ -143,6 +145,7 @@ class TestBooksCollector:
 
         assert self.collector.get_list_of_favorites_books() == ['Алиса в Стране Чудес', 'Дюна']
 
+    #Проверка получения коректного списка self.favorites
     @pytest.mark.parametrize("books_name",[
         ['Алиса в Стране Чудес','Дюна','Горе от ума']
     ])
